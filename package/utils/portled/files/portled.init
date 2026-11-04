@@ -1,0 +1,21 @@
+#!/bin/sh /etc/rc.common
+
+START=96
+
+apply_led() {
+	local port color mode
+	config_get port "$1" port
+	config_get color "$1" color all
+	config_get mode "$1" mode off
+	[ -n "$port" ] || return 1
+	/usr/sbin/portled "$port" "$color" "$mode"
+}
+
+start() {
+	config_load portled
+	config_foreach apply_led led
+}
+
+reload() {
+	start
+}
